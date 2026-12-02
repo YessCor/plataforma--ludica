@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Jaguar">
+  <circle cx="60" cy="60" r="56" fill="#fff1cc"/>
+  <circle cx="34" cy="36" r="11" fill="#e8a33a"/>
+  <circle cx="86" cy="36" r="11" fill="#e8a33a"/>
+  <circle cx="60" cy="64" r="34" fill="#f2b84b"/>
+  <circle cx="44" cy="50" r="4" fill="#7a4a12"/>
+  <circle cx="76" cy="48" r="4" fill="#7a4a12"/>
+  <circle cx="40" cy="74" r="3.5" fill="#7a4a12"/>
+  <circle cx="82" cy="76" r="3.5" fill="#7a4a12"/>
+  <ellipse cx="60" cy="76" rx="14" ry="10" fill="#fff6e0"/>
+  <circle cx="49" cy="61" r="3.4" fill="#2b2140"/>
+  <circle cx="71" cy="61" r="3.4" fill="#2b2140"/>
+  <path d="M55 72 L65 72 L60 78 Z" fill="#2b2140"/>
+</svg>

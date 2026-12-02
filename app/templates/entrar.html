@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar a la clase{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <div class="logo" aria-hidden="true">★</div>
+  <h1>Entrar a jugar</h1>
+  <p class="subtitulo">Escribe el código de tu clase</p>
+  <section class="tarjeta">
+    {% if error %}
+    <p class="aviso-error" role="alert">{{ error }}</p>
+    {% endif %}
+    <form class="formulario" method="post" action="/entrar">
+      <label class="campo-etiqueta" for="codigo">Código de la clase</label>
+      <input
+        class="campo-entrada"
+        id="codigo"
+        name="codigo"
+        type="text"
+        maxlength="6"
+        placeholder="Ej: MAT101"
+        required
+        autocomplete="off"
+      >
+      <button class="boton boton-principal" type="submit">Continuar</button>
+    </form>
+  </section>
+  <p class="pie"><a href="/">Volver al inicio</a></p>
+</main>
+{% endblock %}

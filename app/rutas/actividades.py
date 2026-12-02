@@ -1,17 +1,12 @@
 """Rutas REST para la gestión de actividades del curso."""
 
-from typing import Annotated
+from fastapi import APIRouter, HTTPException, Response, status
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
-from sqlmodel import Session
-
-from app.db import obtener_sesion
+from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
 from app.servicios.actividades import ActividadEntrada, ActividadLectura
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
-
-SesionDep = Annotated[Session, Depends(obtener_sesion)]
 
 
 @router.get("", response_model=list[ActividadLectura])
