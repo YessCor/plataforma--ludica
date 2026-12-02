@@ -15,9 +15,9 @@ SesionDep = Annotated[Session, Depends(obtener_sesion)]
 
 
 @router.get("", response_model=list[ActividadLectura])
-def listar_actividades(sesion: SesionDep):
-    """Lista las actividades ordenadas por `orden`, con sus preguntas."""
-    return servicio_actividades.listar_actividades(sesion)
+def listar_actividades(sesion: SesionDep, buscar: str | None = None):
+    """Lista las actividades ordenadas por `orden`, con filtro opcional por título."""
+    return servicio_actividades.listar_actividades(sesion, buscar=buscar)
 
 
 @router.get("/{actividad_id}", response_model=ActividadLectura)
