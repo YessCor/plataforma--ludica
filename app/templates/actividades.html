@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block titulo %}Actividades - Plataforma lúdica{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <div class="logo" aria-hidden="true">★</div>
+    <h1>Actividades de {{ curso }}</h1>
+    <p class="subtitulo">Mecánica: {{ mecanica }}</p>
+  </header>
+
+  {% if actividades %}
+  <section class="enlaces">
+    {% for actividad in actividades %}
+    <article class="tarjeta">
+      <h2>{{ actividad.titulo }}</h2>
+      {% if actividad.descripcion %}
+      <p class="subtitulo">{{ actividad.descripcion }}</p>
+      {% endif %}
+      <dl class="datos">
+        <div>
+          <dt>Preguntas</dt>
+          <dd>{{ actividad.preguntas | length }} preguntas</dd>
+        </div>
+      </dl>
+    </article>
+    {% endfor %}
+  </section>
+  {% else %}
+  <section class="tarjeta">
+    <p>No hay actividades registradas todavía.</p>
+  </section>
+  {% endif %}
+
+  <nav class="enlaces">
+    <a class="boton" href="/">Volver al inicio</a>
+  </nav>
+</main>
+{% endblock %}
