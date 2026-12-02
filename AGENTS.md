@@ -33,3 +33,8 @@ desarrollador.
 - Al iniciar cada sesiÃ³n, leer STATE.md.
 ## Lecciones aprendidas
 Registre aquÃ­ reglas para no repetir errores.
+
+- Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (regla B008).
+- Los archivos de `tests/aceptacion/` son el contrato de verificación y no deben modificarse al implementar rutas, servicios o carga inicial.
+- En SQLite con SQLModel, si se quiere ver la creación inicial de tablas o recrear la base local tras cambios de esquema, se debe eliminar `plataforma.db` antes de iniciar `uvicorn` y dejar `echo=True` solo temporalmente durante la inspección.
+- La carga inicial (`cargar_datos_iniciales`) debe comprobar si ya existen registros en la base de datos antes de insertar para mantenerse idempotente entre reinicios y despliegues.
