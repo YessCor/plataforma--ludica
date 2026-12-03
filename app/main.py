@@ -13,7 +13,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from app import proyecto
 from app.datos_iniciales import cargar_datos_iniciales
 from app.db import crear_tablas, motor
-from app.rutas import actividades, api, ninos, paginas
+from app.rutas import actividades, api, juego, ninos, paginas
 
 CARPETA_APP = Path(__file__).resolve().parent
 
@@ -43,3 +43,4 @@ app.include_router(paginas.router)
 app.include_router(api.router)
 app.include_router(actividades.router)
 app.include_router(ninos.router)
+app.include_router(juego.router)

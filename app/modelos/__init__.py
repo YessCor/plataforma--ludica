@@ -1,9 +1,11 @@
 """Modelos de datos SQLModel para el curso de Matemáticas con mecánica Estrellas."""
 
-from datetime import UTC, datetime
+from datetime import datetime
 
-from sqlalchemy import JSON, Column
+from sqlalchemy import JSON, Column, DateTime
 from sqlmodel import Field, Relationship, SQLModel
+
+from app.servicios.fechas import ahora_colombia
 
 
 class Clase(SQLModel, table=True):
@@ -64,7 +66,10 @@ class Intento(SQLModel, table=True):
     aciertos: int
     total: int
     duracion_segundos: int
-    fecha: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    fecha: datetime = Field(
+        default_factory=ahora_colombia,
+        sa_column=Column(DateTime, nullable=False),
+    )
 
     nino: Nino | None = Relationship(back_populates="intentos")
     actividad: Actividad | None = Relationship(back_populates="intentos")

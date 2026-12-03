@@ -8,7 +8,9 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
+from app.modelos import Nino
 from app.rutas.dependencias import SesionDep
+from app.servicios import actividades as servicio_actividades
 from app.servicios import ninos as servicio_ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
@@ -108,6 +110,51 @@ def elegir_nino(
         )
     request.session["nino_id"] = nino.id
     return RedirectResponse(url="/juego", status_code=status.HTTP_303_SEE_OTHER)
+
+
+def _nino_en_sesion(request: Request, sesion: SesionDep) -> Nino | None:
+    """Devuelve el niño de la sesión actual si existe en la base de datos."""
+    nino_id = request.session.get("nino_id")
+    if nino_id is None:
+        return None
+    return sesion.get(Nino, nino_id)
+
+
+@router.get("/juego", response_class=HTMLResponse)
+def pagina_juego(request: Request, sesion: SesionDep):
+    """Muestra el saludo del niño y la lista de actividades en orden."""
+    nino = _nino_en_sesion(request, sesion)
+    if nino is None:
+        return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
+    actividades = servicio_actividades.listar_actividades(sesion)
+    return plantillas.TemplateResponse(
+        request,
+        "juego.html",
+        {"nino": nino, "actividades": actividades},
+    )
+
+
+@router.get("/juego/{actividad_id}", response_class=HTMLResponse)
+def pagina_jugar_actividad(request: Request, actividad_id: int, sesion: SesionDep):
+    """Muestra la pantalla interactiva para responder una actividad."""
+    nino = _nino_en_sesion(request, sesion)
+    if nino is None:
+        return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
+    actividad = servicio_actividades.obtener_actividad(sesion, actividad_id)
+    if actividad is None:
+        return RedirectResponse(url="/juego", status_code=status.HTTP_303_SEE_OTHER)
+    return plantillas.TemplateResponse(
+        request,
+        "jugar.html",
+        {"nino": nino, "actividad": actividad},
+    )
+
+
+@router.post("/salir")
+def salir_juego(request: Request):
+    """Cierra la sesión del niño y redirige a /entrar."""
+    request.session.pop("nino_id", None)
+    return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
 
 
 @router.get("/sw.js")

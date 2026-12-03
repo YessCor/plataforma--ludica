@@ -133,3 +133,23 @@ h1 {
   color: #9e1c1c;
   font-weight: 700;
 }
+
+.encabezado-nino {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.lista-actividades { display: grid; gap: 16px; }
+.tarjeta-actividad { text-align: left; display: grid; gap: 10px; }
+.tarjeta-actividad h2 { margin: 0; color: var(--morado); font-size: 1.25rem; }
+.tarjeta-actividad p { margin: 0; }
+.retroalimentacion {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.retro-ok { background: #dcfce7; color: #166534; }
+.retro-error { background: #ffe3e3; color: #9e1c1c; }
