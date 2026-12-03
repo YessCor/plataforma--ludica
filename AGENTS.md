@@ -38,3 +38,6 @@ Registre aquí reglas para no repetir errores.
 - Los archivos de 	ests/aceptacion/ son el contrato de verificación y no deben modificarse al implementar rutas, servicios o carga inicial.
 - En SQLite con SQLModel, si se quiere ver la creación inicial de tablas o recrear la base local tras cambios de esquema, se debe eliminar plataforma.db antes de iniciar uvicorn y dejar echo=True solo temporalmente durante la inspección.
 - La carga inicial (cargar_datos_iniciales) debe comprobar si ya existen registros en la base de datos antes de insertar para mantenerse idempotente entre reinicios y despliegues.
+- Los campos datetime se declaran con sa_column=Column(DateTime) y se guardan en hora de Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.
+- Los campos de formulario HTML se reciben con Annotated[tipo, Form()] para evitar el aviso B008 de Ruff.
+- Las pruebas unitarias propias no deben compartir nombre de archivo con las pruebas de tests/aceptacion/ para evitar conflictos de importación en pytest.
