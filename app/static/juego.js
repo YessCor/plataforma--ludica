@@ -103,8 +103,15 @@
     const resumen = document.createElement("p");
     resumen.textContent = `Obtuviste ${intento.aciertos} de ${intento.total} aciertos (${intento.porcentaje}%).`;
 
+    const estrellasGanadas =
+      intento.porcentaje >= 100 ? 3 : intento.porcentaje >= 70 ? 2 : 1;
+    const estrellasEl = document.createElement("p");
+    estrellasEl.className = "retroalimentacion retro-ok";
+    estrellasEl.textContent = `Estrellas ganadas en este intento: ${"★".repeat(estrellasGanadas)} (${estrellasGanadas})`;
+
     panel.appendChild(titulo);
     panel.appendChild(resumen);
+    panel.appendChild(estrellasEl);
   }
 
   async function iniciar() {
