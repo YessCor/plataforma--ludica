@@ -49,8 +49,18 @@ def fixture_cliente(motor_prueba):
         with Session(motor_prueba) as sesion:
             yield sesion
 
+    from app.servicios.docentes import crear_docente
+
+    with Session(motor_prueba) as sesion:
+        crear_docente(sesion, "docente", "clave-prueba")
+
     app.dependency_overrides[obtener_sesion] = _obtener_sesion_prueba
-    yield TestClient(app)
+    cliente_prueba = TestClient(app)
+    cliente_prueba.post(
+        "/api/docente/ingreso",
+        json={"usuario": "docente", "contrasena": "clave-prueba"},
+    )
+    yield cliente_prueba
     app.dependency_overrides.clear()
 
 

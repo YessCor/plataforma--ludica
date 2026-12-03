@@ -75,4 +75,12 @@ class Intento(SQLModel, table=True):
     actividad: Actividad | None = Relationship(back_populates="intentos")
 
 
-__all__ = ["Clase", "Nino", "Actividad", "Pregunta", "Intento"]
+class Docente(SQLModel, table=True):
+    """Usuario docente con credenciales almacenadas mediante hash seguro."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True, index=True)
+    hash_contrasena: str
+
+
+__all__ = ["Clase", "Nino", "Actividad", "Pregunta", "Intento", "Docente"]

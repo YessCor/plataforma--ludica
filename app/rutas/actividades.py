@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, HTTPException, Response, status
 
-from app.rutas.dependencias import SesionDep
+from app.rutas.dependencias import DocenteDep, SesionDep
 from app.servicios import actividades as servicio_actividades
 from app.servicios.actividades import ActividadEntrada, ActividadLectura
 
@@ -28,7 +28,11 @@ def obtener_actividad(actividad_id: int, sesion: SesionDep):
 
 
 @router.post("", response_model=ActividadLectura, status_code=status.HTTP_201_CREATED)
-def crear_actividad(datos: ActividadEntrada, sesion: SesionDep):
+def crear_actividad(
+    datos: ActividadEntrada,
+    _docente: DocenteDep,
+    sesion: SesionDep,
+):
     """Crea una nueva actividad con al menos cinco preguntas."""
     return servicio_actividades.crear_actividad(sesion, datos)
 
@@ -37,6 +41,7 @@ def crear_actividad(datos: ActividadEntrada, sesion: SesionDep):
 def actualizar_actividad(
     actividad_id: int,
     datos: ActividadEntrada,
+    _docente: DocenteDep,
     sesion: SesionDep,
 ):
     """Reemplaza los datos y preguntas de una actividad existente."""
@@ -50,7 +55,11 @@ def actualizar_actividad(
 
 
 @router.delete("/{actividad_id}", status_code=status.HTTP_204_NO_CONTENT)
-def eliminar_actividad(actividad_id: int, sesion: SesionDep) -> Response:
+def eliminar_actividad(
+    actividad_id: int,
+    _docente: DocenteDep,
+    sesion: SesionDep,
+) -> Response:
     """Elimina una actividad y sus preguntas."""
     eliminada = servicio_actividades.eliminar_actividad(sesion, actividad_id)
     if not eliminada:

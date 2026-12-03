@@ -11,6 +11,7 @@ from app import proyecto
 from app.modelos import Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
+from app.servicios import docentes as servicio_docentes
 from app.servicios import mecanica as servicio_mecanica
 from app.servicios import ninos as servicio_ninos
 
@@ -157,6 +158,36 @@ def salir_juego(request: Request):
     """Cierra la sesión del niño y redirige a /entrar."""
     request.session.pop("nino_id", None)
     return RedirectResponse(url="/entrar", status_code=status.HTTP_303_SEE_OTHER)
+
+
+@router.get("/docente/ingreso", response_class=HTMLResponse)
+def pagina_docente_ingreso(request: Request):
+    """Muestra el formulario de ingreso del docente."""
+    return plantillas.TemplateResponse(
+        request,
+        "docente_ingreso.html",
+        {"error": None},
+    )
+
+
+@router.post("/docente/ingreso")
+def ingresar_docente_pagina(
+    request: Request,
+    usuario: Annotated[str, Form()],
+    contrasena: Annotated[str, Form()],
+    sesion: SesionDep,
+):
+    """Autentica al docente desde el formulario HTML y redirige al reporte."""
+    docente = servicio_docentes.autenticar(sesion, usuario, contrasena)
+    if docente is None:
+        return plantillas.TemplateResponse(
+            request,
+            "docente_ingreso.html",
+            {"error": "Usuario o contraseña incorrectos."},
+            status_code=status.HTTP_401_UNAUTHORIZED,
+        )
+    request.session["docente_id"] = docente.id
+    return RedirectResponse(url="/docente/reporte", status_code=status.HTTP_303_SEE_OTHER)
 
 
 @router.get("/sw.js")
