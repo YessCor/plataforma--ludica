@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Ingreso del docente{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <div class="logo" aria-hidden="true">★</div>
+  <h1>Acceso del docente</h1>
+  <p class="subtitulo">Ingresa con tu usuario y contraseña</p>
+  <section class="tarjeta">
+    {% if error %}
+    <p class="aviso-error" role="alert">{{ error }}</p>
+    {% endif %}
+    <form class="formulario" method="post" action="/docente/ingreso">
+      <div>
+        <label class="campo-etiqueta" for="usuario">Usuario</label>
+        <input
+          class="campo-entrada-normal"
+          id="usuario"
+          name="usuario"
+          type="text"
+          required
+          autocomplete="username"
+        >
+      </div>
+      <div>
+        <label class="campo-etiqueta" for="contrasena">Contraseña</label>
+        <input
+          class="campo-entrada-normal"
+          id="contrasena"
+          name="contrasena"
+          type="password"
+          required
+          autocomplete="current-password"
+        >
+      </div>
+      <button class="boton boton-principal" type="submit">Entrar</button>
+    </form>
+  </section>
+  <p class="pie"><a href="/">Volver al inicio</a></p>
+</main>
+{% endblock %}

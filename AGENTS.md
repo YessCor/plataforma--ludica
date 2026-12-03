@@ -10,16 +10,17 @@ Plataforma web lúdica de cursos para niños.
 - pytest con TestClient, Ruff
 - GitHub Actions (CI), Render (despliegue)
 ## Comandos
-- Instalar: `pip install -r requirements-dev.txt`
-- Ejecutar: `uvicorn app.main:app --reload`
-- Pruebas: `pytest -v`
-- Estilo: `ruff check .`
+- Instalar: pip install -r requirements-dev.txt
+- Ejecutar: uvicorn app.main:app --reload
+- Pruebas: pytest -v
+- Estilo: 
+uff check .
 ## Estructura
-- `app/rutas/`: peticiones → servicios; sin regla de negocio
-- `app/servicios/`: regla de negocio y pruebas propias
-- `app/modelos/`: tablas SQLModel
-- `app/templates/` y `app/static/`: interfaz y PWA
-- `tests/`: pruebas; `tests/aceptacion/`: criterios de la especificación
+- pp/rutas/: peticiones → servicios; sin regla de negocio
+- pp/servicios/: regla de negocio y pruebas propias
+- pp/modelos/: tablas SQLModel
+- pp/templates/ y pp/static/: interfaz y PWA
+- 	ests/: pruebas; 	ests/aceptacion/: criterios de la especificación
 ## Convenciones
 - Nombres en español, claros y completos.
 - Cambios pequeños, una tarea por rama, prueba antes del código.
@@ -33,8 +34,10 @@ desarrollador.
 - Al iniciar cada sesión, leer STATE.md.
 ## Lecciones aprendidas
 Registre aquí reglas para no repetir errores.
-
-- Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (regla B008).
-- Los archivos de `tests/aceptacion/` son el contrato de verificaci�n y no deben modificarse al implementar rutas, servicios o carga inicial.
-- En SQLite con SQLModel, si se quiere ver la creaci�n inicial de tablas o recrear la base local tras cambios de esquema, se debe eliminar `plataforma.db` antes de iniciar `uvicorn` y dejar `echo=True` solo temporalmente durante la inspecci�n.
-- La carga inicial (`cargar_datos_iniciales`) debe comprobar si ya existen registros en la base de datos antes de insertar para mantenerse idempotente entre reinicios y despliegues.
+- Las dependencias de FastAPI se declaran con Annotated[Session, Depends(obtener_sesion)], porque Ruff rechaza Depends como valor por defecto (regla B008).
+- Los archivos de 	ests/aceptacion/ son el contrato de verificación y no deben modificarse al implementar rutas, servicios o carga inicial.
+- En SQLite con SQLModel, si se quiere ver la creación inicial de tablas o recrear la base local tras cambios de esquema, se debe eliminar plataforma.db antes de iniciar uvicorn y dejar echo=True solo temporalmente durante la inspección.
+- La carga inicial (cargar_datos_iniciales) debe comprobar si ya existen registros en la base de datos antes de insertar para mantenerse idempotente entre reinicios y despliegues.
+- Los campos datetime se declaran con sa_column=Column(DateTime) y se guardan en hora de Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.
+- Los campos de formulario HTML se reciben con Annotated[tipo, Form()] para evitar el aviso B008 de Ruff.
+- Las pruebas unitarias propias no deben compartir nombre de archivo con las pruebas de tests/aceptacion/ para evitar conflictos de importación en pytest.

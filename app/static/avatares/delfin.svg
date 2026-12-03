@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Delfín">
+  <circle cx="60" cy="60" r="56" fill="#dcecff"/>
+  <path d="M18 70 Q40 34 82 42 Q100 46 106 58 Q94 60 84 62 Q64 82 34 80 Z" fill="#4a90e2"/>
+  <path d="M56 42 L64 26 L70 44 Z" fill="#4a90e2"/>
+  <path d="M22 72 L8 60 L12 80 Z" fill="#4a90e2"/>
+  <path d="M40 74 Q62 76 82 62 Q64 70 40 70 Z" fill="#cfe3ff"/>
+  <circle cx="88" cy="52" r="2.8" fill="#2b2140"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Búho">
+  <circle cx="60" cy="60" r="56" fill="#efe4ff"/>
+  <path d="M30 34 L40 46 L28 50 Z" fill="#8a5a3c"/>
+  <path d="M90 34 L80 46 L92 50 Z" fill="#8a5a3c"/>
+  <ellipse cx="60" cy="68" rx="32" ry="38" fill="#a47148"/>
+  <ellipse cx="60" cy="80" rx="18" ry="20" fill="#e9d2b4"/>
+  <circle cx="46" cy="56" r="12" fill="#fff"/>
+  <circle cx="74" cy="56" r="12" fill="#fff"/>
+  <circle cx="46" cy="56" r="5" fill="#2b2140"/>
+  <circle cx="74" cy="56" r="5" fill="#2b2140"/>
+  <path d="M56 66 L64 66 L60 74 Z" fill="#ffc93c"/>
+</svg>

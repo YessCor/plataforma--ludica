@@ -86,3 +86,84 @@ h1 {
 
 .ayuda { font-size: 0.95rem; }
 .pie { margin-top: 32px; font-size: 0.85rem; color: #6b5f80; }
+
+.formulario { display: grid; gap: 16px; text-align: left; }
+.campo-etiqueta { display: block; font-weight: 700; color: var(--morado); margin-bottom: 6px; }
+.campo-entrada {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  border: 2px solid var(--turquesa);
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+.campo-entrada-normal {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  border: 2px solid var(--turquesa);
+  border-radius: 12px;
+}
+.grupo-opciones { border: 0; padding: 0; margin: 0; }
+.lista-alias { display: grid; gap: 10px; }
+.opcion-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px solid var(--turquesa);
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lista-avatares {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.opcion-avatar {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border: 2px solid var(--turquesa);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.aviso-error {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffe3e3;
+  color: #9e1c1c;
+  font-weight: 700;
+}
+
+.encabezado-nino {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.lista-actividades { display: grid; gap: 16px; }
+.tarjeta-actividad { text-align: left; display: grid; gap: 10px; }
+.tarjeta-actividad h2 { margin: 0; color: var(--morado); font-size: 1.25rem; }
+.tarjeta-actividad p { margin: 0; }
+.retroalimentacion {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.retro-ok { background: #dcfce7; color: #166534; }
+.retro-error { background: #ffe3e3; color: #9e1c1c; }
+
+.contenedor-ancho { max-width: 780px; }
+.buscador { display: flex; gap: 10px; margin-bottom: 16px; }
+.tabla-envoltura { overflow-x: auto; }
+.tabla-reporte { width: 100%; border-collapse: collapse; text-align: left; }
+.tabla-reporte th, .tabla-reporte td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; }
+.tabla-reporte th { color: var(--morado); font-weight: 700; }

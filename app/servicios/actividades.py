@@ -2,7 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy.orm import selectinload
-from sqlmodel import Session, delete, select
+from sqlmodel import Session, col, delete, select
 
 from app.modelos import Actividad, Pregunta
 
@@ -95,13 +95,15 @@ def _registrar_preguntas(
         )
 
 
-def listar_actividades(sesion: Session) -> list[Actividad]:
-    """Devuelve todas las actividades ordenadas por `orden`, con sus preguntas."""
-    consulta = (
-        select(Actividad)
-        .options(selectinload(Actividad.preguntas))
-        .order_by(Actividad.orden, Actividad.id)
-    )
+def listar_actividades(
+    sesion: Session,
+    buscar: str | None = None,
+) -> list[Actividad]:
+    """Devuelve todas las actividades ordenadas por `orden`, con filtro opcional."""
+    consulta = select(Actividad).options(selectinload(Actividad.preguntas))
+    if buscar is not None and buscar.strip():
+        consulta = consulta.where(col(Actividad.titulo).ilike(f"%{buscar.strip()}%"))
+    consulta = consulta.order_by(Actividad.orden, Actividad.id)
     return list(sesion.exec(consulta).all())
 
 

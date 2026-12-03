@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tortuga">
+  <circle cx="60" cy="60" r="56" fill="#e7f6d9"/>
+  <ellipse cx="34" cy="82" rx="8" ry="6" fill="#7bc96f"/>
+  <ellipse cx="82" cy="82" rx="8" ry="6" fill="#7bc96f"/>
+  <circle cx="96" cy="62" r="12" fill="#7bc96f"/>
+  <circle cx="100" cy="58" r="2.4" fill="#2b2140"/>
+  <path d="M22 76 Q24 38 58 36 Q90 38 90 76 Z" fill="#3a8d4a"/>
+  <path d="M40 72 L48 52 L66 52 L74 72 Z" fill="#5fb25c"/>
+  <circle cx="57" cy="48" r="5" fill="#ffc93c"/>
+</svg>
