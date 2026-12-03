@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Mis actividades{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado-nino">
+    <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="64" height="64">
+    <div>
+      <h1>¡Hola, {{ nino.alias }}!</h1>
+      <p class="subtitulo">Elige una actividad para empezar</p>
+      <p class="subtitulo"><strong>Total de estrellas: {{ progreso.total }} ★</strong></p>
+    </div>
+  </header>
+
+  <section class="lista-actividades">
+    {% for actividad in actividades %}
+    {% set estrellas_act = progreso.estrellas.get(actividad.id|string, 0) %}
+    <article class="tarjeta tarjeta-actividad">
+      <h2>{{ actividad.titulo }}</h2>
+      <p>
+        {% if estrellas_act > 0 %}
+        Mejor resultado: {{ "★" * estrellas_act }} ({{ estrellas_act }}/3)
+        {% else %}
+        Sin estrellas aún
+        {% endif %}
+      </p>
+      {% if actividad.descripcion %}
+      <p>{{ actividad.descripcion }}</p>
+      {% endif %}
+      <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
+    </article>
+    {% endfor %}
+  </section>
+
+  <form class="enlaces" method="post" action="/salir">
+    <button class="boton" type="submit">Salir</button>
+  </form>
+</main>
+{% endblock %}

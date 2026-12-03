@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Elegir alias y avatar{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <div class="logo" aria-hidden="true">★</div>
+  <h1>Clase {{ codigo }}</h1>
+  <p class="subtitulo">Elige tu alias y tu avatar para empezar</p>
+  <section class="tarjeta">
+    {% if error %}
+    <p class="aviso-error" role="alert">{{ error }}</p>
+    {% endif %}
+    <form class="formulario" method="post" action="/entrar/{{ codigo }}">
+      <fieldset class="grupo-opciones">
+        <legend class="campo-etiqueta">¿Quién eres?</legend>
+        <div class="lista-alias">
+          {% for nino in ninos %}
+          <label class="opcion-tarjeta">
+            <input type="radio" name="nino_id" value="{{ nino.id }}" required>
+            <span>{{ nino.alias }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-opciones">
+        <legend class="campo-etiqueta">Elige tu avatar</legend>
+        <div class="lista-avatares">
+          {% for avatar in avatares %}
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="{{ avatar }}" required>
+            <img src="/static/avatares/{{ avatar }}.svg" alt="{{ avatar }}" width="64" height="64">
+            <span>{{ avatar | capitalize }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <button class="boton boton-principal" type="submit">¡A jugar!</button>
+    </form>
+  </section>
+  <p class="pie"><a href="/entrar">Cambiar código de clase</a></p>
+</main>
+{% endblock %}

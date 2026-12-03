@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Colibrí">
+  <circle cx="60" cy="60" r="56" fill="#d8f5f1"/>
+  <ellipse cx="58" cy="66" rx="24" ry="16" fill="#2ec4b6"/>
+  <path d="M46 60 Q30 30 52 38 Q58 50 56 60 Z" fill="#6c3ce1"/>
+  <circle cx="78" cy="56" r="12" fill="#2ec4b6"/>
+  <path d="M88 55 L112 52 L88 59 Z" fill="#2b2140"/>
+  <circle cx="81" cy="53" r="2.6" fill="#2b2140"/>
+  <path d="M36 70 L18 82 L38 78 Z" fill="#6c3ce1"/>
+  <ellipse cx="66" cy="70" rx="8" ry="5" fill="#ff6b6b"/>
+</svg>
