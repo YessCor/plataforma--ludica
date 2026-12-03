@@ -1,12 +1,14 @@
-"""Rutas REST para la autenticación del docente."""
+"""Rutas REST para la autenticación del docente y el reporte de progreso."""
 
 from fastapi import APIRouter, HTTPException, Request, Response, status
 from pydantic import BaseModel
 
-from app.rutas.dependencias import SesionDep
+from app.rutas.dependencias import DocenteDep, SesionDep
 from app.servicios import docentes as servicio_docentes
+from app.servicios import reporte as servicio_reporte
+from app.servicios.reporte import FilaReporte
 
-router = APIRouter(prefix="/api/docente", tags=["Docente"])
+router = APIRouter(prefix="/api", tags=["Docente"])
 
 
 class DocenteIngresoEntrada(BaseModel):
@@ -22,7 +24,7 @@ class DocenteLectura(BaseModel):
     usuario: str
 
 
-@router.post("/ingreso", response_model=DocenteLectura)
+@router.post("/docente/ingreso", response_model=DocenteLectura)
 def ingresar_docente(
     datos: DocenteIngresoEntrada,
     request: Request,
@@ -39,8 +41,18 @@ def ingresar_docente(
     return DocenteLectura(usuario=docente.usuario)
 
 
-@router.post("/salida", status_code=status.HTTP_204_NO_CONTENT)
+@router.post("/docente/salida", status_code=status.HTTP_204_NO_CONTENT)
 def salir_docente(request: Request) -> Response:
     """Cierra la sesión del docente actual."""
     request.session.pop("docente_id", None)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get("/reporte", response_model=list[FilaReporte])
+def obtener_reporte(
+    _docente: DocenteDep,
+    sesion: SesionDep,
+    alias: str | None = None,
+):
+    """Devuelve el resumen de progreso por niño, con filtro opcional por alias."""
+    return servicio_reporte.obtener_reporte(sesion, alias=alias)

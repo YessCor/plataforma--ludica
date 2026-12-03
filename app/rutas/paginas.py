@@ -8,12 +8,13 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
-from app.modelos import Nino
+from app.modelos import Docente, Nino
 from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
 from app.servicios import docentes as servicio_docentes
 from app.servicios import mecanica as servicio_mecanica
 from app.servicios import ninos as servicio_ninos
+from app.servicios import reporte as servicio_reporte
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -188,6 +189,45 @@ def ingresar_docente_pagina(
         )
     request.session["docente_id"] = docente.id
     return RedirectResponse(url="/docente/reporte", status_code=status.HTTP_303_SEE_OTHER)
+
+
+def _docente_en_sesion(request: Request, sesion: SesionDep) -> Docente | None:
+    """Devuelve el docente de la sesión actual si existe en la base de datos."""
+    docente_id = request.session.get("docente_id")
+    if docente_id is None:
+        return None
+    return sesion.get(Docente, docente_id)
+
+
+@router.get("/docente/reporte", response_class=HTMLResponse)
+def pagina_docente_reporte(
+    request: Request,
+    sesion: SesionDep,
+    alias: str | None = None,
+):
+    """Muestra la tabla de progreso de los niños con filtro por alias."""
+    docente = _docente_en_sesion(request, sesion)
+    if docente is None:
+        return RedirectResponse(
+            url="/docente/ingreso",
+            status_code=status.HTTP_303_SEE_OTHER,
+        )
+    filas = servicio_reporte.obtener_reporte(sesion, alias=alias)
+    return plantillas.TemplateResponse(
+        request,
+        "reporte.html",
+        {"filas": filas, "alias": alias or ""},
+    )
+
+
+@router.post("/docente/salir")
+def salir_docente_pagina(request: Request):
+    """Cierra la sesión del docente y redirige a /docente/ingreso."""
+    request.session.pop("docente_id", None)
+    return RedirectResponse(
+        url="/docente/ingreso",
+        status_code=status.HTTP_303_SEE_OTHER,
+    )
 
 
 @router.get("/sw.js")

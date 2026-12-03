@@ -160,3 +160,10 @@ h1 {
 }
 .retro-ok { background: #dcfce7; color: #166534; }
 .retro-error { background: #ffe3e3; color: #9e1c1c; }
+
+.contenedor-ancho { max-width: 780px; }
+.buscador { display: flex; gap: 10px; margin-bottom: 16px; }
+.tabla-envoltura { overflow-x: auto; }
+.tabla-reporte { width: 100%; border-collapse: collapse; text-align: left; }
+.tabla-reporte th, .tabla-reporte td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; }
+.tabla-reporte th { color: var(--morado); font-weight: 700; }
