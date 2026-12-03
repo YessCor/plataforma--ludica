@@ -36,6 +36,21 @@ def inicio(request: Request):
     )
 
 
+@router.get("/actividades", response_class=HTMLResponse)
+def actividades(request: Request, sesion: SesionDep):
+    """Muestra el listado de actividades disponibles."""
+    lista_actividades = servicio_actividades.listar_actividades(sesion)
+    return plantillas.TemplateResponse(
+        request,
+        "actividades.html",
+        {
+            "curso": proyecto.CURSO,
+            "mecanica": proyecto.MECANICA,
+            "actividades": lista_actividades,
+        },
+    )
+
+
 @router.get("/entrar", response_class=HTMLResponse)
 def pagina_entrar(request: Request, error: str | None = None):
     """Muestra el formulario para escribir el código de la clase."""
@@ -78,8 +93,6 @@ def pagina_elegir_nino(request: Request, codigo: str, sesion: SesionDep):
             "error": None,
         },
     )
-
-
 @router.post("/entrar/{codigo}")
 def elegir_nino(
     request: Request,
